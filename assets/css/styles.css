@@ -400,7 +400,7 @@ a[href^="tel:"] { white-space: nowrap; }
    - prefers-reduced-motion removes movement but keeps colour/shadow feedback.
    ========================================================================== */
 :root {
-  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);   /* strong ease-out (Emil Kowalski) */
   --orange-pressed: #ec5a14;
   --glow: 0 10px 26px -8px rgba(243, 96, 32, .65);
 }
@@ -432,11 +432,11 @@ a, button, label { -webkit-tap-highlight-color: transparent; touch-action: manip
 
 /* ---------- Cards ---------- */
 .card, .why-card, .trade-tile {
-  transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s, background-color .3s;
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .2s, background-color .2s;
 }
 
 /* ---------- Gallery projects ---------- */
-.gallery img { transition: transform 1.6s var(--ease); }
+.gallery img { transition: transform .7s var(--ease); }
 
 /* ---------- Nav links ---------- */
 .nav a { position: relative; transition: color .2s, background-color .2s; }
@@ -459,15 +459,15 @@ a, button, label { -webkit-tap-highlight-color: transparent; touch-action: manip
   .btn--primary[href^="tel:"]:hover::after { animation: none; }
 
   .card:hover {
-    transform: translateY(-4px); border-color: rgba(243, 96, 32, .55);
+    transform: translateY(-2px); border-color: rgba(243, 96, 32, .55);
     box-shadow: 0 2px 4px rgba(35, 31, 32, .05), 0 18px 40px -14px rgba(35, 31, 32, .28);
   }
   .why-card:hover {
-    transform: translateY(-4px); border-color: rgba(255, 148, 102, .7); background: rgba(255, 255, 255, .1);
+    transform: translateY(-2px); border-color: rgba(255, 148, 102, .7); background: rgba(255, 255, 255, .1);
     box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .55);
   }
   .trade-tile:hover {
-    transform: translateY(-3px); border-color: rgba(243, 96, 32, .45); background: var(--white);
+    transform: translateY(-2px); border-color: rgba(243, 96, 32, .45); background: var(--white);
     box-shadow: 0 12px 28px -14px rgba(35, 31, 32, .3);
   }
 
@@ -526,10 +526,6 @@ a, button, label { -webkit-tap-highlight-color: transparent; touch-action: manip
 }
 .btn--ghost::after { border-color: rgba(255, 255, 255, .8); }
 @media (prefers-reduced-motion: no-preference) {
-  .btn--ghost::after { animation: callPulse 5s var(--ease) 3s infinite; }
-  .btn--block::after { animation: callPulse 5s var(--ease) 2s infinite; }
-  .social-links a::after { animation: ringPulse 5s var(--ease) 1s infinite; }
-  .social-links li + li a::after { animation-delay: 1.6s; }
 }
 @keyframes ringPulse {
   0%   { opacity: .7; transform: scale(1); }
@@ -567,6 +563,23 @@ a, button, label { -webkit-tap-highlight-color: transparent; touch-action: manip
   transition: transform .2s ease, filter .2s ease;
 }
 .wa-float .icon { width: 1.7rem; height: 1.7rem; }
-.wa-float:hover { transform: translateY(-2px); filter: brightness(1.06); color: #fff; }
+@media (hover: hover) and (pointer: fine) { .wa-float:hover { transform: translateY(-2px); filter: brightness(1.06); color: #fff; } }
 .wa-float:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
 @media print { .wa-float { display: none; } }
+
+/* ==========================================================================
+   Hero entrance: plays once on load, staggered, strong ease-out.
+   Reduced motion: a plain fade, no movement.
+   ========================================================================== */
+@keyframes heroIn { from { opacity: 0; transform: translateY(12px); } }
+@keyframes heroFade { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1, .hero .lead, .hero-cta, .hero-ticks, .trades-card { animation: heroIn .6s cubic-bezier(0.23, 1, 0.32, 1) backwards; }
+  .hero .lead { animation-delay: 60ms; }
+  .hero-cta { animation-delay: 120ms; }
+  .hero-ticks { animation-delay: 170ms; }
+  .trades-card { animation-delay: 220ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero h1, .hero .lead, .hero-cta, .hero-ticks, .trades-card { animation: heroFade .3s ease backwards; }
+}
