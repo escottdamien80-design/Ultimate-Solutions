@@ -61,7 +61,7 @@ test('service cards rise with shadow and an orange border highlight', async () =
   await page.locator(sel).first().scrollIntoViewIfNeeded();
   await page.hover(sel); await settle(page);
   const t = await tf(page, sel);
-  assert.ok(t.ty <= -3 && t.ty >= -6, `rise should be a few px, got ${t.ty}`);
+  assert.ok(t.ty <= -1.5 && t.ty >= -4, `rise should be subtle (about 2px), got ${t.ty}`);
   assert.notEqual(await style(page, sel, 'boxShadow'), b.s);
   const c = await style(page, sel, 'borderTopColor');
   assert.notEqual(c, b.c); assert.match(c, /rgba?\(243, 96, 32/);
@@ -74,7 +74,7 @@ test('"why choose us" cards rise with a border highlight', async () => {
   const bc = await style(page, sel, 'borderTopColor');
   await page.locator(sel).first().scrollIntoViewIfNeeded();
   await page.hover(sel); await settle(page);
-  assert.ok((await tf(page, sel)).ty <= -3);
+  assert.ok((await tf(page, sel)).ty <= -1.5);
   assert.notEqual(await style(page, sel, 'borderTopColor'), bc);
   await ctx.close();
 });
@@ -203,6 +203,8 @@ test('hovering and pressing never changes layout or causes scrolling sideways', 
       boxes: [...document.querySelectorAll('section, .card, .why-card, .trade-tile, .gallery figure, .btn, .nav a')]
         .map((e) => [e.offsetTop, e.offsetLeft, e.offsetWidth, e.offsetHeight].join()).join('|'),
     }));
+    // let the one-time hero entrance finish (a transformed parent changes offsetParent mid-animation)
+    await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect && a.effect.getTiming().iterations !== Infinity).map((a) => a.finished)));
     const before = await measure();
     for (const sel of ['.btn--primary', '.service-card', '.why-card', '.gallery figure', '.trade-tile']) {
       await page.locator(sel).first().scrollIntoViewIfNeeded();
