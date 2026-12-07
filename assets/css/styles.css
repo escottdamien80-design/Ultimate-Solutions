@@ -15,13 +15,13 @@
   --orange-deep: #b53b0a;    /* orange for TEXT on light backgrounds (passes AA on every light section) */
   --orange-hover: #ff7236;
   --orange-on-slate: #ff9466; /* lighter orange for small text on the slate-blue band */
-  --slate-deep: #465b6a;     /* secondary text on light backgrounds */
+  --slate-deep: #3d4f5c;     /* secondary text on light backgrounds */
   --slate-band: #2b4458;     /* slate-blue section background */
   --slate-tint: #eaeff2;
   --paper: #f6f5f3;
   --white: #fff;
   --line: #e1dfda;
-  --on-dark-muted: #c8cfd4;
+  --on-dark-muted: #dde6ec;   /* cool blue-white, reads clearly on the dark bands */
 
   --font: "Helvetica Neue", Helvetica, Arial, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --radius: 14px;
@@ -197,7 +197,6 @@ h3 { font-size: 1.25rem; letter-spacing: -.01em; line-height: 1.25; }
 .trades-card {
   background: var(--white); color: var(--ink); border-radius: var(--radius);
   padding: 1.5rem; box-shadow: 0 18px 50px rgba(0, 0, 0, .35);
-  border-top: 5px solid var(--orange);
 }
 .trades-card h2 { font-size: 1.5rem; }
 .trades-card > p { margin-top: .4rem; color: var(--slate-deep); font-size: .975rem; }
@@ -279,7 +278,7 @@ h3 { font-size: 1.25rem; letter-spacing: -.01em; line-height: 1.25; }
 .project img { display: block; width: 100%; height: auto; }   /* natural 4:3, no cropping */
 .project figcaption { padding: 1.25rem 1.25rem 1.5rem; background: var(--ink); color: var(--white); }
 .project-place {
-  display: block; font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--orange);
+  display: block; font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--orange-on-slate);
 }
 .project h3 {
   margin-top: .5rem; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
@@ -531,17 +530,13 @@ a, button, label { -webkit-tap-highlight-color: transparent; touch-action: manip
   .btn--block::after { animation: callPulse 5s var(--ease) 2s infinite; }
   .social-links a::after { animation: ringPulse 5s var(--ease) 1s infinite; }
   .social-links li + li a::after { animation-delay: 1.6s; }
-  .trades-card { animation: cardGlow 6s ease-in-out infinite; }
 }
 @keyframes ringPulse {
   0%   { opacity: .7; transform: scale(1); }
   25%  { opacity: 0;  transform: scale(1.5); }
   100% { opacity: 0;  transform: scale(1.5); }
 }
-@keyframes cardGlow {
-  0%, 100% { box-shadow: 0 18px 50px rgba(0, 0, 0, .35), 0 0 0 0 rgba(243, 96, 32, 0); }
-  50%      { box-shadow: 0 18px 50px rgba(0, 0, 0, .35), 0 0 0 6px rgba(243, 96, 32, .18), 0 0 40px rgba(243, 96, 32, .25); }
-}
+
 
 /* one ring spreads out from cards, tiles and icon badges on hover */
 .card, .why-card, .trade-tile { position: relative; }
